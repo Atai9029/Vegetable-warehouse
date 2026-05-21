@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARMED FORCES — Вход в систему</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Rajdhani:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-page">
+
+<div class="fixed-decor">ARMED FORCES · CLASSIFIED · ИДЕНТИФИКАЦИЯ</div>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <img src="img/logo.svg" alt="ARMED FORCES" class="navbar-logo-img">
+    </a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+        <li class="nav-item"><a class="nav-link" href="header_/katalog.html">Каталог</a></li>
+        <ul id="navAuthArea" class="navbar-nav"></ul>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ ФОРМА ВХОДА ══ -->
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-corner tl"></div>
+    <div class="auth-corner br"></div>
+
+    <!-- Заголовок -->
+    <div class="auth-header">
+      <div class="auth-icon">
+        <i class="bi bi-shield-lock-fill"></i>
+      </div>
+      <div class="auth-tag">// ARMED FORCES · ИДЕНТИФИКАЦИЯ</div>
+      <h1>Вход в систему</h1>
+      <p class="auth-sub">Введите оперативные данные для доступа</p>
+    </div>
+
+    <!-- Алерты -->
+    <div class="auth-alert err" id="alertErr">
+      <i class="bi bi-exclamation-triangle"></i>
+      <span id="alertErrText">Ошибка</span>
+    </div>
+    <div class="auth-alert warn" id="alertWarn" style="margin-bottom:1rem">
+      <i class="bi bi-clock-history"></i>
+      <span>Попытки входа: <strong id="attempts">0</strong> / 5</span>
+    </div>
+
+    <!-- ══ Форма ══ -->
+    <div id="loginForm">
+
+      <!-- Email -->
+      <div class="auth-group">
+        <label><span class="prefix">//</span> EMAIL / ИДЕНТИФИКАТОР</label>
+        <div class="auth-field">
+          <i class="bi bi-envelope-at field-icon"></i>
+          <input type="email" id="loginEmail" class="auth-input"
+                 placeholder="agent@darknet.mil"
+                 autocomplete="email" />
+        </div>
+      </div>
+
+      <!-- Пароль -->
+      <div class="auth-group">
+        <label>
+          <span class="prefix">//</span> ПАРОЛЬ
+          <a href="#" style="float:right;font-size:.7rem;color:var(--muted);
+             letter-spacing:0;font-family:'Rajdhani',sans-serif;text-decoration:underline"
+             onclick="showForgot();return false">Забыли?</a>
+        </label>
+        <div class="auth-field">
+          <i class="bi bi-lock field-icon"></i>
+          <input type="password" id="loginPass" class="auth-input"
+                 placeholder="••••••••"
+                 autocomplete="current-password" />
+          <button type="button" onclick="togglePass('loginPass','eyeLogin')"
+                  style="position:absolute;right:.7rem;top:50%;transform:translateY(-50%);
+                         background:none;border:none;color:var(--muted);cursor:pointer;padding:0">
+            <i id="eyeLogin" class="bi bi-eye"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Запомнить -->
+      <div class="auth-check" style="margin-bottom:1.4rem">
+        <input type="checkbox" id="loginRemember">
+        <label for="loginRemember">Запомнить устройство (72 часа)</label>
+      </div>
+
+      <!-- Кнопка входа -->
+      <button class="btn-auth" id="btnLogin" onclick="doLogin()">
+        <div class="btn-spinner"></div>
+        <span class="btn-text">
+          <i class="bi bi-box-arrow-in-right me-2"></i>ВОЙТИ В СИСТЕМУ
+        </span>
+      </button>
+
+      <!-- Разделитель -->
+      <div class="auth-divider"><span>// нет аккаунта</span></div>
+
+      <!-- Регистрация -->
+      <div class="auth-switch">
+        Ещё не в системе?
+        <a href="register.html">
+          <i class="bi bi-person-plus me-1"></i>ПРОЙТИ ВЕРБОВКУ
+        </a>
+      </div>
+
+    </div>
+
+    <!-- ── Блок "Забыли пароль" (скрытый) ── -->
+    <div id="forgotBlock" style="display:none">
+      <div style="
+        font-family:'Oswald',sans-serif;font-size:.8rem;letter-spacing:2px;
+        color:var(--muted);text-align:center;margin-bottom:1.4rem;
+        border:1px dashed var(--border);padding:1rem;
+      ">
+        <i class="bi bi-info-circle me-2" style="color:var(--cyan)"></i>
+        В данной демо-версии восстановление пароля недоступно.<br>
+        Обратитесь к администратору через
+        <a href="header_/kontakt.html" style="color:var(--green)">контакты</a>.
+      </div>
+      <button class="btn-auth" onclick="hideForgot()"
+              style="border-color:var(--muted);color:var(--muted)">
+        <span class="btn-text"><i class="bi bi-arrow-left me-2"></i>НАЗАД К ВХОДУ</span>
+      </button>
+    </div>
+
+  </div><!-- /auth-card -->
+</div><!-- /auth-wrap -->
+
+<!-- ══ FOOTER MINI ══ -->
+<footer class="py-3 text-center" style="border-top:1px solid var(--border)">
+  <span style="font-size:.75rem;color:var(--muted)">
+    &copy; 2024 ARMED FORCES ·
+    <a href="index.html" style="color:var(--green)">Главная</a> ·
+    <span style="color:var(--border)">CLASSIFIED</span>
+  </span>
+</footer>
+
+<!-- ══ Scripts ══ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/sql-wasm.js"></script>
+<script src="JS/auth.js"></script>
+<script>
+let failCount = 0;
+const MAX_FAILS = 5;
+
+document.addEventListener('DOMContentLoaded', async () => {
+  await initDB();
+  updateNavAuth();
+
+  /* Если уже авторизован */
+  if (getSession()) {
+    window.location.href = 'profile.html';
+    return;
+  }
+
+  /* Enter для входа */
+  document.getElementById('loginPass').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doLogin();
+  });
+  document.getElementById('loginEmail').addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('loginPass').focus();
+  });
+});
+
+/* ── Показать/скрыть пароль ── */
+function togglePass(inputId, iconId) {
+  const inp  = document.getElementById(inputId);
+  const icon = document.getElementById(iconId);
+  inp.type   = inp.type === 'password' ? 'text' : 'password';
+  icon.className = inp.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';
+}
+
+/* ── Вход ── */
+async function doLogin() {
+  const alertErr  = document.getElementById('alertErr');
+  const alertWarn = document.getElementById('alertWarn');
+  alertErr.classList.remove('show');
+
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass  = document.getElementById('loginPass').value;
+
+  if (!email || !pass) {
+    showErr('Заполните все поля');
+    return;
+  }
+
+  /* Блокировка при превышении попыток */
+  if (failCount >= MAX_FAILS) {
+    showErr(`ДОСТУП ЗАБЛОКИРОВАН: превышено ${MAX_FAILS} попыток входа`);
+    document.getElementById('btnLogin').disabled = true;
+    return;
+  }
+
+  const btn = document.getElementById('btnLogin');
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  await new Promise(r => setTimeout(r, 700));
+
+  const result = await loginUser(email, pass);
+
+  btn.classList.remove('loading');
+  btn.disabled = false;
+
+  if (result.ok) {
+    /* Успешный вход */
+    alertErr.classList.remove('show');
+    const user = result.user;
+    /* Показать приветствие */
+    document.getElementById('loginForm').innerHTML = `
+      <div class="auth-alert succ show" style="display:flex">
+        <i class="bi bi-shield-check"></i>
+        <span>ИДЕНТИФИКАЦИЯ ПРОШЛА УСПЕШНО · ${user.callsign}</span>
+      </div>
+      <div style="text-align:center;padding:1rem 0;
+           font-family:'Oswald',sans-serif;color:var(--muted);
+           font-size:.8rem;letter-spacing:3px">
+        ПЕРЕНАПРАВЛЕНИЕ В СИСТЕМУ...
+      </div>
+    `;
+    setTimeout(() => window.location.href = 'profile.html', 1200);
+  } else {
+    failCount++;
+    document.getElementById('attempts').textContent = failCount;
+    if (failCount >= 2) {
+      alertWarn.classList.add('show');
+    }
+    showErr(result.error || 'Ошибка идентификации');
+
+    /* Встряска поля пароля */
+    const passInput = document.getElementById('loginPass');
+    passInput.style.animation = 'none';
+    passInput.offsetHeight;
+    passInput.style.animation = 'shake .3s ease';
+    setTimeout(() => { passInput.style.animation = ''; passInput.value = ''; }, 350);
+  }
+}
+
+function showErr(msg) {
+  const el = document.getElementById('alertErr');
+  document.getElementById('alertErrText').textContent = msg;
+  el.classList.add('show');
+}
+
+function showForgot() {
+  document.getElementById('loginForm').style.display = 'none';
+  document.getElementById('forgotBlock').style.display = 'block';
+}
+function hideForgot() {
+  document.getElementById('loginForm').style.display = 'block';
+  document.getElementById('forgotBlock').style.display = 'none';
+}
+</script>
+<style>
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%     { transform: translateX(-8px); }
+  40%     { transform: translateX(8px); }
+  60%     { transform: translateX(-5px); }
+  80%     { transform: translateX(5px); }
+}
+</style>
+</body>
+</html>

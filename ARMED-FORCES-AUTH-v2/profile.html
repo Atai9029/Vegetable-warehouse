@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARMED FORCES — Профиль оперативника</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Rajdhani:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body style="background:var(--dark)">
+
+<div class="fixed-decor">ARMED FORCES · CLASSIFIED · ЛИЧНОЕ ДЕЛО</div>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <img src="img/logo.svg" alt="ARMED FORCES" class="navbar-logo-img">
+    </a>
+    <button class="navbar-toggler border-0" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navMain">
+      <i class="bi bi-list fs-2" style="color:var(--green)"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+        <li class="nav-item"><a class="nav-link" href="header_/katalog.html">Каталог</a></li>
+        <li class="nav-item"><a class="nav-link active" href="profile.html">Профиль</a></li>
+        <ul id="navAuthArea" class="navbar-nav"></ul>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO профиля ══ -->
+<section style="background:var(--dark2);border-bottom:1px solid var(--border);padding:3rem 0">
+  <div class="container">
+    <div class="d-flex align-items-center gap-4 flex-wrap">
+      <!-- Аватар -->
+      <div id="profileAvatar" style="
+        width:80px;height:80px;
+        background:var(--panel);
+        border:2px solid var(--green);
+        display:flex;align-items:center;justify-content:center;
+        font-family:'Oswald',sans-serif;font-size:2rem;color:var(--green);
+        clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+        flex-shrink:0;
+      ">?</div>
+
+      <!-- Данные -->
+      <div>
+        <div class="sec-label">// ЛИЧНОЕ ДЕЛО</div>
+        <h1 id="profileName" style="
+          font-family:'Oswald',sans-serif;font-size:2.2rem;
+          color:#fff;letter-spacing:3px;margin:0
+        ">ЗАГРУЗКА...</h1>
+        <div class="d-flex align-items-center gap-3 mt-2 flex-wrap">
+          <span class="rank-badge" id="profileRank">
+            <i class="bi bi-award"></i> РЕКРУТ
+          </span>
+          <span style="font-size:.8rem;color:var(--muted);font-family:'Oswald',sans-serif;letter-spacing:1px">
+            <i class="bi bi-envelope me-1"></i>
+            <span id="profileEmail">—</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Кнопка выхода -->
+      <div class="ms-auto">
+        <button onclick="logoutUser()" class="btn btn-mil btn-mil-red">
+          <i class="bi bi-box-arrow-right me-2"></i>Выйти
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ОСНОВНОЙ КОНТЕНТ ══ -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- ── Левая колонка: статистика ── -->
+      <div class="col-lg-4">
+        <div class="sec-label">// статистика</div>
+        <h3 class="sec-title mb-3">Данные</h3>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-value" id="statLogins">—</div>
+            <div class="stat-label">Входов</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="statUsers">—</div>
+            <div class="stat-label">Агентов в БД</div>
+          </div>
+          <div class="stat-box" style="grid-column:1/-1">
+            <div class="stat-value" id="statDays" style="font-size:1.5rem">—</div>
+            <div class="stat-label">Дата регистрации</div>
+          </div>
+        </div>
+
+        <!-- Статус доступа -->
+        <div style="
+          background:var(--panel);border:1px solid var(--border);
+          padding:1.2rem;margin-top:1rem;
+        ">
+          <div class="sec-label mb-2">// уровень доступа</div>
+          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem">
+            <i class="bi bi-circle-fill" style="color:var(--green);font-size:.5rem"></i>
+            <span style="font-family:'Oswald',sans-serif;font-size:.85rem;letter-spacing:1px;color:var(--text)">
+              КАТАЛОГ ТЕХНИКИ
+            </span>
+          </div>
+          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem">
+            <i class="bi bi-circle-fill" style="color:var(--green);font-size:.5rem"></i>
+            <span style="font-family:'Oswald',sans-serif;font-size:.85rem;letter-spacing:1px;color:var(--text)">
+              ФОРМА ЗАЯВКИ
+            </span>
+          </div>
+          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem">
+            <i class="bi bi-circle-fill" style="color:var(--green);font-size:.5rem"></i>
+            <span style="font-family:'Oswald',sans-serif;font-size:.85rem;letter-spacing:1px;color:var(--text)">
+              ПРАЙС-ЛИСТ
+            </span>
+          </div>
+          <div style="display:flex;align-items:center;gap:.6rem;opacity:.4">
+            <i class="bi bi-lock-fill" style="color:var(--red);font-size:.85rem"></i>
+            <span style="font-family:'Oswald',sans-serif;font-size:.85rem;letter-spacing:1px;color:var(--muted)">
+              СЕКРЕТНЫЕ АРХИВЫ [ЗАКРЫТО]
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Правая колонка: активность + данные БД ── -->
+      <div class="col-lg-8">
+
+        <!-- Блок "Все пользователи в базе" -->
+        <div class="sec-label">// база данных · sqlite</div>
+        <h3 class="sec-title mb-3">Агенты в системе</h3>
+
+        <div style="border:1px solid var(--border);overflow:hidden;margin-bottom:2rem">
+          <!-- Хедер таблицы -->
+          <div style="
+            background:var(--border);
+            display:grid;grid-template-columns:1fr 1fr 1fr 1fr;
+            padding:.7rem 1rem;
+            font-family:'Oswald',sans-serif;font-size:.75rem;
+            letter-spacing:2px;color:var(--green);
+          ">
+            <span>ПОЗЫВНОЙ</span>
+            <span>ЗВАНИЕ</span>
+            <span>КАНАЛ СВЯЗИ</span>
+            <span>ДАТА</span>
+          </div>
+          <!-- Тело таблицы -->
+          <div id="usersTable" style="max-height:300px;overflow-y:auto">
+            <div style="padding:2rem;text-align:center;color:var(--muted);
+                 font-family:'Oswald',sans-serif;letter-spacing:2px">
+              ЗАГРУЗКА ДАННЫХ...
+            </div>
+          </div>
+        </div>
+
+        <!-- Быстрые ссылки -->
+        <div class="sec-label">// быстрый доступ</div>
+        <h3 class="sec-title mb-3">Навигация</h3>
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <a href="header_/katalog.html" style="text-decoration:none">
+              <div style="
+                background:var(--panel);border:1px solid var(--border);
+                padding:1.4rem;transition:border-color .2s,box-shadow .2s;
+                cursor:pointer;
+              " class="mil-card">
+                <i class="bi bi-grid-3x3-gap fs-3" style="color:var(--green)"></i>
+                <div style="font-family:'Oswald',sans-serif;color:#fff;
+                     letter-spacing:2px;margin-top:.7rem">КАТАЛОГ ТЕХНИКИ</div>
+                <div style="font-size:.8rem;color:var(--muted);margin-top:.3rem">
+                  Танки, авиация, флот →
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col-sm-6">
+            <a href="index.html#contact" style="text-decoration:none">
+              <div style="
+                background:var(--panel);border:1px solid var(--border);
+                padding:1.4rem;transition:border-color .2s;cursor:pointer;
+              " class="mil-card">
+                <i class="bi bi-send fs-3" style="color:var(--cyan)"></i>
+                <div style="font-family:'Oswald',sans-serif;color:#fff;
+                     letter-spacing:2px;margin-top:.7rem">ОСТАВИТЬ ЗАЯВКУ</div>
+                <div style="font-size:.8rem;color:var(--muted);margin-top:.3rem">
+                  Связаться с брокером →
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col-sm-6">
+            <a href="buy.html" style="text-decoration:none">
+              <div style="
+                background:var(--panel);border:1px solid var(--border);
+                padding:1.4rem;transition:border-color .2s;cursor:pointer;
+              " class="mil-card">
+                <i class="bi bi-cart3 fs-3" style="color:var(--green)"></i>
+                <div style="font-family:'Oswald',sans-serif;color:#fff;
+                     letter-spacing:2px;margin-top:.7rem">КОРЗИНА</div>
+                <div style="font-size:.8rem;color:var(--muted);margin-top:.3rem">
+                  Перейти к покупке →
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col-sm-6">
+            <a href="index.html#radarSection" style="text-decoration:none">
+              <div style="
+                background:var(--panel);border:1px solid var(--border);
+                padding:1.4rem;transition:border-color .2s;cursor:pointer;
+              " class="mil-card">
+                <i class="bi bi-broadcast fs-3" style="color:var(--red)"></i>
+                <div style="font-family:'Oswald',sans-serif;color:#fff;
+                     letter-spacing:2px;margin-top:.7rem">РАДАР</div>
+                <div style="font-size:.8rem;color:var(--muted);margin-top:.3rem">
+                  Мониторинг поставок →
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Footer ══ -->
+<footer class="py-3 text-center" style="border-top:1px solid var(--border)">
+  <span style="font-size:.75rem;color:var(--muted)">
+    &copy; 2024 ARMED FORCES ·
+    <a href="index.html" style="color:var(--green)">Главная</a> ·
+    <span style="color:var(--border)">CLASSIFIED</span>
+  </span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/sql-wasm.js"></script>
+<script src="JS/auth.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  await initDB();
+
+  /* Защита: только для авторизованных */
+  if (!requireAuth('login.html')) return;
+
+  const sess = getSession();
+  updateNavAuth();
+
+  /* Заполнить шапку профиля */
+  const initials = sess.callsign.slice(0, 2).toUpperCase();
+  document.getElementById('profileAvatar').textContent = initials;
+  document.getElementById('profileName').textContent   = sess.callsign;
+  document.getElementById('profileEmail').textContent  = sess.email;
+  document.getElementById('profileRank').innerHTML =
+    `<i class="bi bi-award"></i> ${sess.rank}`;
+
+  /* Дата регистрации */
+  const dt = new Date(sess.created);
+  document.getElementById('statDays').textContent =
+    dt.toLocaleDateString('ru-RU', { day:'2-digit', month:'long', year:'numeric' });
+
+  /* Статистика */
+  const stats = await getUserStats(sess.id);
+  document.getElementById('statLogins').textContent = stats.logins;
+  document.getElementById('statUsers').textContent  = stats.totalUsers;
+
+  /* Таблица пользователей из SQLite */
+  loadUsersTable();
+});
+
+async function loadUsersTable() {
+  const db    = await initDB();
+  const sess  = getSession();
+  const res   = db.exec(`
+    SELECT callsign, rank, email, created
+    FROM users ORDER BY id DESC LIMIT 50
+  `);
+
+  const tbody = document.getElementById('usersTable');
+
+  if (!res.length || !res[0].values.length) {
+    tbody.innerHTML = `<div style="padding:1.5rem;text-align:center;
+      color:var(--muted);font-family:'Oswald',sans-serif;letter-spacing:2px">
+      БАЗА ПУСТА
+    </div>`;
+    return;
+  }
+
+  tbody.innerHTML = res[0].values.map(([callsign, rank, email, created]) => {
+    const isMe = callsign === sess.callsign;
+    const date = new Date(created).toLocaleDateString('ru-RU');
+    const masked = email.replace(/(.{2}).+(@.+)/, '$1•••$2');
+    return `
+      <div style="
+        display:grid;grid-template-columns:1fr 1fr 1fr 1fr;
+        padding:.65rem 1rem;
+        background:${isMe ? 'rgba(0,255,136,.05)' : 'var(--panel)'};
+        border-bottom:1px solid var(--border);
+        transition:background .2s;
+        font-size:.88rem;
+      " ${isMe ? 'class="current-user"' : ''}>
+        <span style="font-family:'Oswald',sans-serif;color:${isMe ? 'var(--green)' : '#fff'};letter-spacing:1px">
+          ${isMe ? '▶ ' : ''}${callsign}
+        </span>
+        <span style="color:var(--muted);font-size:.8rem;letter-spacing:1px">${rank}</span>
+        <span style="color:var(--muted);font-size:.8rem">${masked}</span>
+        <span style="color:var(--muted);font-size:.78rem">${date}</span>
+      </div>
+    `;
+  }).join('');
+}
+</script>
+</body>
+</html>

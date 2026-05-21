@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARMED FORCES — Регистрация</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Rajdhani:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-page">
+
+<div class="fixed-decor">ARMED FORCES · CLASSIFIED · РЕГИСТРАЦИЯ</div>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <img src="img/logo.svg" alt="ARMED FORCES" class="navbar-logo-img">
+    </a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+        <li class="nav-item"><a class="nav-link" href="header_/katalog.html">Каталог</a></li>
+        <li class="nav-item"><a class="nav-link" href="header_/about.html">О нас</a></li>
+        <ul id="navAuthArea" class="navbar-nav"></ul>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ ФОРМА РЕГИСТРАЦИИ ══ -->
+<div class="auth-wrap">
+  <div class="auth-card">
+    <!-- Угловые декоры -->
+    <div class="auth-corner tl"></div>
+    <div class="auth-corner br"></div>
+
+    <!-- Заголовок -->
+    <div class="auth-header">
+      <div class="auth-icon">
+        <i class="bi bi-person-plus-fill"></i>
+      </div>
+      <div class="auth-tag">// ARMED FORCES · ВЕРБОВКА</div>
+      <h1>Регистрация</h1>
+      <p class="auth-sub">Создать оперативный аккаунт</p>
+    </div>
+
+    <!-- Алерт ошибки / успеха -->
+    <div class="auth-alert err" id="alertErr">
+      <i class="bi bi-shield-x"></i>
+      <span id="alertErrText">Ошибка</span>
+    </div>
+    <div class="auth-alert succ" id="alertOk">
+      <i class="bi bi-shield-check"></i>
+      <span id="alertOkText">Регистрация прошла успешно</span>
+    </div>
+
+    <!-- ══ Форма ══ -->
+    <div id="registerForm">
+
+      <!-- Позывной -->
+      <div class="auth-group">
+        <label><span class="prefix">//</span> ПОЗЫВНОЙ <span class="req-star">*</span></label>
+        <div class="auth-field">
+          <i class="bi bi-person-badge field-icon"></i>
+          <input type="text" id="regCallsign" class="auth-input"
+                 placeholder="ALPHA-7 / COBRA / GHOST"
+                 autocomplete="username" maxlength="30" />
+        </div>
+        <div class="auth-hint" id="hintCallsign">Уникальный позывной (2–30 символов)</div>
+      </div>
+
+      <!-- Email -->
+      <div class="auth-group">
+        <label><span class="prefix">//</span> EMAIL <span class="req-star">*</span></label>
+        <div class="auth-field">
+          <i class="bi bi-envelope-at field-icon"></i>
+          <input type="email" id="regEmail" class="auth-input"
+                 placeholder="agent@darknet.mil"
+                 autocomplete="email" />
+        </div>
+        <div class="auth-hint" id="hintEmail">Защищённый канал связи</div>
+      </div>
+
+      <!-- Ранг -->
+      <div class="auth-group">
+        <label><span class="prefix">//</span> ВОИНСКОЕ ЗВАНИЕ</label>
+        <div style="position:relative">
+          <select id="regRank" class="auth-select">
+            <option value="РЕКРУТ">🔰 Рекрут</option>
+            <option value="ОПЕРАТИВНИК">⚡ Оперативник</option>
+            <option value="КОМАНДИР">🎯 Командир</option>
+            <option value="АГЕНТ">🕵️ Агент</option>
+            <option value="БРОКЕР">💼 Брокер</option>
+          </select>
+          <i class="bi bi-chevron-down" style="
+            position:absolute; right:.9rem; top:50%;
+            transform:translateY(-50%);
+            color:var(--muted); pointer-events:none; font-size:.8rem;
+          "></i>
+        </div>
+      </div>
+
+      <!-- Пароль -->
+      <div class="auth-group">
+        <label><span class="prefix">//</span> ПАРОЛЬ <span class="req-star">*</span></label>
+        <div class="auth-field">
+          <i class="bi bi-lock field-icon"></i>
+          <input type="password" id="regPass" class="auth-input"
+                 placeholder="Минимум 6 символов"
+                 autocomplete="new-password" />
+          <button type="button" onclick="togglePass('regPass','eyePass1')"
+                  style="position:absolute;right:.7rem;top:50%;transform:translateY(-50%);
+                         background:none;border:none;color:var(--muted);cursor:pointer;padding:0">
+            <i id="eyePass1" class="bi bi-eye"></i>
+          </button>
+        </div>
+        <!-- Индикатор надёжности -->
+        <div class="strength-bar" id="strengthBar">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="auth-hint" id="hintPass">Надёжность пароля: введите пароль</div>
+      </div>
+
+      <!-- Подтверждение пароля -->
+      <div class="auth-group">
+        <label><span class="prefix">//</span> ПОДТВЕРЖДЕНИЕ ПАРОЛЯ <span class="req-star">*</span></label>
+        <div class="auth-field">
+          <i class="bi bi-lock-fill field-icon"></i>
+          <input type="password" id="regPass2" class="auth-input"
+                 placeholder="Повторите пароль"
+                 autocomplete="new-password" />
+          <button type="button" onclick="togglePass('regPass2','eyePass2')"
+                  style="position:absolute;right:.7rem;top:50%;transform:translateY(-50%);
+                         background:none;border:none;color:var(--muted);cursor:pointer;padding:0">
+            <i id="eyePass2" class="bi bi-eye"></i>
+          </button>
+        </div>
+        <div class="auth-hint" id="hintPass2"></div>
+      </div>
+
+      <!-- Согласие -->
+      <div class="auth-check">
+        <input type="checkbox" id="regAgree">
+        <label for="regAgree">
+          Я принимаю условия <a href="#">Секретного соглашения NDA</a>
+          и подтверждаю, что информация будет строго конфиденциальна
+        </label>
+      </div>
+
+      <!-- Кнопка регистрации -->
+      <button class="btn-auth" id="btnRegister" onclick="doRegister()">
+        <div class="btn-spinner"></div>
+        <span class="btn-text">
+          <i class="bi bi-person-plus me-2"></i>ЗАВЕРБОВАТЬСЯ
+        </span>
+      </button>
+
+      <!-- Разделитель -->
+      <div class="auth-divider"><span>// уже в системе</span></div>
+
+      <!-- Ссылка на вход -->
+      <div class="auth-switch">
+        Уже есть аккаунт?
+        <a href="login.html"><i class="bi bi-box-arrow-in-right me-1"></i>ВОЙТИ В СИСТЕМУ</a>
+      </div>
+
+    </div><!-- /registerForm -->
+  </div><!-- /auth-card -->
+</div><!-- /auth-wrap -->
+
+<!-- ══ FOOTER MINI ══ -->
+<footer class="py-3 text-center" style="border-top:1px solid var(--border)">
+  <span style="font-size:.75rem;color:var(--muted)">
+    &copy; 2024 ARMED FORCES ·
+    <a href="index.html" style="color:var(--green)">Главная</a> ·
+    <span style="color:var(--border)">CLASSIFIED</span>
+  </span>
+</footer>
+
+<!-- ══ Scripts ══ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<!-- sql.js — SQLite compiled to WebAssembly -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/sql-wasm.js"></script>
+<script src="JS/auth.js"></script>
+<script>
+/* ──────────── Инициализация ──────────── */
+document.addEventListener('DOMContentLoaded', async () => {
+  await initDB();
+  updateNavAuth();
+
+  /* Если уже залогинен — на профиль */
+  if (getSession()) {
+    window.location.href = 'profile.html';
+    return;
+  }
+
+  /* Слушатели реального времени */
+  document.getElementById('regCallsign').addEventListener('input', validateCallsign);
+  document.getElementById('regEmail').addEventListener('input', validateEmail);
+  document.getElementById('regPass').addEventListener('input', () => {
+    checkStrength();
+    validatePass2();
+  });
+  document.getElementById('regPass2').addEventListener('input', validatePass2);
+});
+
+/* ──────────── Показать/скрыть пароль ──────────── */
+function togglePass(inputId, iconId) {
+  const inp  = document.getElementById(inputId);
+  const icon = document.getElementById(iconId);
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    icon.className = 'bi bi-eye-slash';
+  } else {
+    inp.type = 'password';
+    icon.className = 'bi bi-eye';
+  }
+}
+
+/* ──────────── Валидация позывного ──────────── */
+function validateCallsign() {
+  const inp = document.getElementById('regCallsign');
+  const h   = document.getElementById('hintCallsign');
+  const val = inp.value.trim();
+  if (val.length < 2) {
+    inp.className = 'auth-input is-err';
+    h.textContent = '⚠ Минимум 2 символа'; h.className = 'auth-hint hint-err';
+    return false;
+  }
+  inp.className = 'auth-input is-ok';
+  h.textContent = '✓ Позывной доступен'; h.className = 'auth-hint hint-ok';
+  return true;
+}
+
+/* ──────────── Валидация email ──────────── */
+function validateEmail() {
+  const inp = document.getElementById('regEmail');
+  const h   = document.getElementById('hintEmail');
+  const ok  = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim());
+  if (!ok) {
+    inp.className = 'auth-input is-err';
+    h.textContent = '⚠ Некорректный формат email'; h.className = 'auth-hint hint-err';
+    return false;
+  }
+  inp.className = 'auth-input is-ok';
+  h.textContent = '✓ Канал связи верифицирован'; h.className = 'auth-hint hint-ok';
+  return true;
+}
+
+/* ──────────── Надёжность пароля ──────────── */
+function checkStrength() {
+  const val = document.getElementById('regPass').value;
+  const bar = document.getElementById('strengthBar');
+  const h   = document.getElementById('hintPass');
+
+  bar.className = 'strength-bar';
+  let score = 0;
+  if (val.length >= 6)          score++;
+  if (val.length >= 10)         score++;
+  if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+  if (/[0-9!@#$%^&*]/.test(val)) score++;
+
+  const labels = ['', 'СЛАБЫЙ', 'СРЕДНИЙ', 'ХОРОШИЙ', 'НАДЁЖНЫЙ'];
+  const cls    = ['', 's1', 's2', 's3', 's4'];
+  if (score > 0) {
+    bar.classList.add(cls[score]);
+    h.textContent = `Надёжность пароля: ${labels[score]}`;
+    h.className   = score < 3 ? 'auth-hint hint-err' : 'auth-hint hint-ok';
+  } else {
+    h.textContent = 'Введите пароль';
+    h.className   = 'auth-hint';
+  }
+  return score;
+}
+
+/* ──────────── Совпадение паролей ──────────── */
+function validatePass2() {
+  const p1 = document.getElementById('regPass').value;
+  const p2 = document.getElementById('regPass2').value;
+  const h  = document.getElementById('hintPass2');
+  const i2 = document.getElementById('regPass2');
+  if (!p2) { i2.className = 'auth-input'; h.textContent = ''; return false; }
+  if (p1 !== p2) {
+    i2.className = 'auth-input is-err';
+    h.textContent = '⚠ Пароли не совпадают'; h.className = 'auth-hint hint-err';
+    return false;
+  }
+  i2.className = 'auth-input is-ok';
+  h.textContent = '✓ Пароли совпадают'; h.className = 'auth-hint hint-ok';
+  return true;
+}
+
+/* ──────────── Регистрация ──────────── */
+async function doRegister() {
+  const alertErr = document.getElementById('alertErr');
+  const alertOk  = document.getElementById('alertOk');
+  alertErr.classList.remove('show');
+  alertOk.classList.remove('show');
+
+  const callsign = document.getElementById('regCallsign').value.trim();
+  const email    = document.getElementById('regEmail').value.trim();
+  const rank     = document.getElementById('regRank').value;
+  const pass     = document.getElementById('regPass').value;
+  const pass2    = document.getElementById('regPass2').value;
+  const agree    = document.getElementById('regAgree').checked;
+
+  /* Клиентская валидация */
+  if (!validateCallsign() | !validateEmail() | !validatePass2()) return;
+  if (checkStrength() < 1) {
+    showErr('Пароль слишком короткий — минимум 6 символов');
+    return;
+  }
+  if (pass !== pass2) {
+    showErr('Пароли не совпадают');
+    return;
+  }
+  if (!agree) {
+    showErr('Необходимо принять условия NDA');
+    return;
+  }
+
+  /* Лоадер */
+  const btn = document.getElementById('btnRegister');
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  /* Задержка для эффекта "обработка" */
+  await new Promise(r => setTimeout(r, 800));
+
+  const result = await registerUser(callsign, email, pass, rank);
+
+  btn.classList.remove('loading');
+  btn.disabled = false;
+
+  if (result.ok) {
+    alertOk.classList.add('show');
+    document.getElementById('alertOkText').textContent =
+      `✓ АККАУНТ "${callsign}" СОЗДАН. ПЕРЕНАПРАВЛЕНИЕ...`;
+    /* Автовход и редирект */
+    await loginUser(email, pass);
+    setTimeout(() => window.location.href = 'profile.html', 1600);
+  } else {
+    showErr(result.error);
+  }
+}
+
+function showErr(msg) {
+  const el = document.getElementById('alertErr');
+  document.getElementById('alertErrText').textContent = msg;
+  el.classList.add('show');
+}
+</script>
+</body>
+</html>
